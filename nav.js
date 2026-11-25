@@ -16,22 +16,22 @@
     const I18N = {
         en: {
             nav: [
-                { href: 'home', label: 'Home' },
-                { href: 'apply', label: 'Apply' },
-                { href: 'apply?as=group', label: 'Delegation' },
-                { href: 'home#team', label: 'Team' },
-                { href: 'kvkk', label: 'Privacy' }
+                { href: 'home.html', label: 'Home' },
+                { href: 'apply.html', label: 'Apply' },
+                { href: 'apply.html?as=group', label: 'Delegation' },
+                { href: 'home.html#team', label: 'Team' },
+                { href: 'kvkk.html', label: 'Privacy' }
             ],
             langAria: 'Switch language to Turkish',
             menuAria: 'Menu'
         },
         tr: {
             nav: [
-                { href: 'home', label: 'Ana Sayfa' },
-                { href: 'apply', label: 'Başvuru' },
-                { href: 'apply?as=group', label: 'Delegasyon' },
-                { href: 'home#team', label: 'Ekip' },
-                { href: 'kvkk', label: 'Gizlilik' }
+                { href: 'home.html', label: 'Ana Sayfa' },
+                { href: 'apply.html', label: 'Başvuru' },
+                { href: 'apply.html?as=group', label: 'Delegasyon' },
+                { href: 'home.html#team', label: 'Ekip' },
+                { href: 'kvkk.html', label: 'Gizlilik' }
             ],
             langAria: 'Dili İngilizceye çevir',
             menuAria: 'Menü'
@@ -39,15 +39,12 @@
     };
 
     function getInitialLanguage() {
+        // Only remember a language the visitor deliberately selected.
+        // The previous release saved its automatic Turkish default too.
         try {
-            const stored = localStorage.getItem('ykmun_lang');
+            const stored = localStorage.getItem('ykmun_language_preference');
             if (stored === 'en' || stored === 'tr') return stored;
         } catch (_) {}
-        const htmlLang = (document.documentElement.lang || '').toLowerCase();
-        if (htmlLang.startsWith('tr')) return 'tr';
-        if (htmlLang.startsWith('en')) return 'en';
-        const navLang = (navigator.language || '').toLowerCase();
-        if (navLang.startsWith('tr')) return 'tr';
         return 'en';
     }
 
@@ -134,11 +131,18 @@
     drawer.append(nav, drawerLang);
 
     document.body.append(actions, drawer);
+    const masthead = document.createElement('header');
+    masthead.className = 'site-header';
+    masthead.innerHTML = `<a class="site-brand" href="home.html"><img src="icon.png" alt="YKMUN" width="44" height="44"><span>YKMUN <small>’27</small></span></a><nav class="desktop-nav" aria-label="Main"><a href="home.html#about" data-en="Home" data-tr="Ana sayfa">Home</a><a href="home.html#team" data-en="Our team" data-tr="Ekibimiz">Our team</a><a href="apply.html?as=group" data-en="Delegation" data-tr="Delegasyon">Delegation</a><a class="nav-apply" href="apply.html" data-en="Apply" data-tr="Başvur">Apply</a></nav>`;
+    document.body.prepend(masthead);
+    masthead.append(actions);
 
     function setOpen(open) {
         drawer.hidden = !open;
         toggle.setAttribute('aria-expanded', String(open));
         document.body.classList.toggle('nav-open', open);
+        for (const el of document.querySelectorAll('main, .site-footer, .site-brand, .desktop-nav')) el.inert = open;
+        if (open) navAnchors[0]?.focus(); else toggle.focus();
     }
 
     toggle.addEventListener('click', () => setOpen(drawer.hidden));
@@ -155,6 +159,12 @@
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !drawer.hidden) setOpen(false);
+        if (event.key === 'Tab' && !drawer.hidden) {
+            const controls = [langToggle, toggle, ...drawer.querySelectorAll('a, button')];
+            const i = controls.indexOf(document.activeElement);
+            if (event.shiftKey && i <= 0) { event.preventDefault(); controls.at(-1).focus(); }
+            else if (!event.shiftKey && i === controls.length - 1) { event.preventDefault(); controls[0].focus(); }
+        }
     });
 
     function applyTranslations(lang, { userInitiated = false } = {}) {
@@ -193,11 +203,11 @@
         }
 
         // 2. Team section
-        const teamH1 = document.querySelector('#team .head h1, .page .head h1');
+        const teamH1 = document.querySelector('#team .head h1, .team-page .head h1');
         if (teamH1) {
             teamH1.textContent = isTr ? 'Ekibimiz' : 'Our Team';
         }
-        const teamNote = document.querySelector('#team .head .note, .page .head .note');
+        const teamNote = document.querySelector('#team .head .note, .team-page .head .note');
         if (teamNote) {
             teamNote.textContent = isTr ? "YKMUN'un arkasındaki ekip." : 'The people behind YKMUN.';
         }
@@ -235,7 +245,7 @@
         currentLang = lang;
         document.documentElement.lang = lang;
         try {
-            localStorage.setItem('ykmun_lang', lang);
+            if (options.userInitiated) localStorage.setItem('ykmun_language_preference', lang);
         } catch (_) {}
 
         enOpt.classList.toggle('is-active', lang === 'en');

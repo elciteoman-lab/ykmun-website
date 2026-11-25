@@ -275,7 +275,7 @@
         trigger.addEventListener('click', () => {
             openPrompt({
                 onSuccess: () => {
-                    window.location.href = 'admin';
+                    window.location.href = 'admin.html';
                 }
             });
         });

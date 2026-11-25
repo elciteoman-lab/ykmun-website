@@ -8,3 +8,5 @@ counter.png
 
 # ignore vscode workspace file
 *.code-workspace
+# Generated static build
+dist/

@@ -10,8 +10,10 @@
     <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="apply.css">
     <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="design.css">
 </head>
-<body>
+<body class="apply-page">
+<a class="skip-link" href="#main-content" data-en="Skip to content" data-tr="İçeriğe geç">Skip to content</a>
 
 <!--
     One page, four ways in. The first screen asks what the applicant is, and
@@ -45,23 +47,21 @@
 
 <div class="sky" aria-hidden="true"></div>
 
-<a class="emblem" href="/home" aria-label="YKMUN Home Page">
+<a class="emblem" href="home.html" aria-label="YKMUN Home Page">
     <img src="icon.png" alt="YKMUN Logo" width="256" height="256">
 </a>
 
-<main class="page">
+<main id="main-content" class="page">
 
     <header class="head" id="head">
-        <h1><u data-en="Application" data-tr="Başvuru"><i>Application</i></u></h1>
+        <h1><u data-en="Application" data-tr="Başvuru">Application</u></h1>
         <p class="hint" id="head-hint"
            data-en="Four ways to apply. Pick the one that describes you."
-           data-tr="Dört başvuru yolu. Size uygun olanı seçin.">
-            Four ways to apply. Pick the one that describes you.
-        </p>
+           data-tr="Dört başvuru yolu. Size uygun olanı seçin.">Four ways to apply. Pick the one that describes you.</p>
     </header>
 
     <!-- Step one: what are you applying as? -->
-    <section id="choose">
+    <ol class="application-steps" aria-label="Application steps"><li class="is-current" data-step="choose"><span>1</span><b data-en="Choose your role" data-tr="Rolünü seç">Rolünü seç</b></li><li data-step="form"><span>2</span><b data-en="Your application" data-tr="Başvurunu tamamla">Başvurunu tamamla</b></li><li data-step="review"><span>3</span><b data-en="Review" data-tr="Kontrol">Review</b></li><li data-step="done"><span>4</span><b data-en="Confirmation" data-tr="Onay">Onay</b></li></ol><section id="choose">
         <h2 class="choose-heading"
             data-en="What are you applying as?"
             data-tr="Ne olarak başvuruyorsunuz?">What are you applying as?</h2>
@@ -71,9 +71,7 @@
                     <span class="choose-name" data-en="Delegate" data-tr="Delege">Delegate</span>
                     <span class="choose-note"
                           data-en="Applying on your own, for a seat on a committee."
-                          data-tr="Bireysel başvuru, komite üyeliği için.">
-                        Applying on your own, for a seat on a committee.
-                    </span>
+                          data-tr="Bireysel başvuru, komite üyeliği için.">Applying on your own, for a seat on a committee.</span>
                 </button>
             </li>
             <li>
@@ -81,10 +79,7 @@
                     <span class="choose-name" data-en="Admin team" data-tr="Admin ekibi">Admin team</span>
                     <span class="choose-note"
                           data-en="Applying to the admin team, which runs the conference behind the scenes."
-                          data-tr="Konferansın perde arkasını yöneten admin ekibine başvuru.">
-                        Applying to the admin team, which runs the conference
-                        behind the scenes.
-                    </span>
+                          data-tr="Konferansın perde arkasını yöneten admin ekibine başvuru.">Applying to the admin team, which runs the conference behind the scenes.</span>
                 </button>
             </li>
             <li>
@@ -92,9 +87,7 @@
                     <span class="choose-name" data-en="Press team" data-tr="Basın ekibi">Press team</span>
                     <span class="choose-note"
                           data-en="Applying to the press team, which covers the conference."
-                          data-tr="Konferansı belgeleyen ve kayıt altına alan basın ekibine başvuru.">
-                        Applying to the press team, which covers the conference.
-                    </span>
+                          data-tr="Konferansı belgeleyen ve kayıt altına alan basın ekibine başvuru.">Applying to the press team, which covers the conference.</span>
                 </button>
             </li>
             <li>
@@ -102,10 +95,7 @@
                     <span class="choose-name" data-en="School or organisation" data-tr="Okul veya organizasyon">School or organisation</span>
                     <span class="choose-note"
                           data-en="Bringing a group. Each delegate still applies individually."
-                          data-tr="Grup kaydı. Her delege ayrıca bireysel başvurur.">
-                        Bringing a group. Each delegate still applies
-                        individually.
-                    </span>
+                          data-tr="Grup kaydı. Her delege ayrıca bireysel başvurur.">Bringing a group. Each delegate still applies individually.</span>
                 </button>
             </li>
         </ul>
@@ -152,15 +142,50 @@
                        autocomplete="off" required maxlength="11" pattern="[0-9]*"
                        aria-describedby="hint-tc">
                 <p class="hint" id="hint-tc">
-                    Required for the participation form signed before the conference.
-                    <a href="kvkk" target="_blank" rel="noopener">Privacy notice</a>
+                    <span data-en="Required for the participation form signed before the conference." data-tr="Konferans öncesinde imzalanacak katılım formu için gereklidir.">Required for the participation form signed before the conference.</span>
+                    <a href="kvkk.html" target="_blank" rel="noopener" data-en="Privacy notice" data-tr="Gizlilik bildirimi">Privacy notice</a>
                 </p>
                 <p class="err" data-err-for="f-tc" role="alert"></p>
             </div>
 
+
+            <fieldset class="row background-fields">
+                <legend data-en="Education & experience" data-tr="Eğitim ve deneyim">Education &amp; experience</legend>
+                <div class="row">
+                    <label for="f-school" data-en="School / university" data-tr="Okul / üniversite">School / university <span class="req" aria-hidden="true">*</span></label>
+                    <input id="f-school" name="school" type="text" autocomplete="organization" required minlength="2" maxlength="160">
+                    <p class="err" data-err-for="f-school" role="alert"></p>
+                </div>
+                <div class="education-grid">
+                    <div class="row">
+                        <label for="f-grade" data-en="Grade / year" data-tr="Sınıf / yıl">Grade / year <span class="req" aria-hidden="true">*</span></label>
+                        <input id="f-grade" name="grade_level" type="text" required maxlength="60" aria-describedby="hint-grade">
+                        <p class="hint" id="hint-grade" data-en="For example: Grade 10 or University year 1." data-tr="Örneğin: 10. sınıf veya üniversite 1. sınıf.">For example: Grade 10 or University year 1.</p>
+                        <p class="err" data-err-for="f-grade" role="alert"></p>
+                    </div>
+                    <div class="row">
+                        <label for="f-english" data-en="English level" data-tr="İngilizce seviyesi">English level <span class="req" aria-hidden="true">*</span></label>
+                        <select id="f-english" name="english_level" required aria-describedby="hint-english">
+                            <option value="">—</option>
+                            <option value="A1">A1</option><option value="A2">A2</option>
+                            <option value="B1">B1</option><option value="B2">B2</option>
+                            <option value="C1">C1</option><option value="C2">C2</option>
+                            <option value="unsure" data-en="Not sure" data-tr="Emin değilim">Not sure</option>
+                        </select>
+                        <p class="hint" id="hint-english" data-en="Your own estimate; no certificate needed." data-tr="Kendi değerlendirmeniz; sertifika gerekmiyor.">Your own estimate; no certificate needed.</p>
+                        <p class="err" data-err-for="f-english" role="alert"></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <label for="f-experience" data-en="MUN experience (optional)" data-tr="MUN deneyimi (isteğe bağlı)">MUN experience (optional)</label>
+                    <textarea id="f-experience" name="mun_experience" rows="4" maxlength="2000" aria-describedby="hint-experience"></textarea>
+                    <p class="hint" id="hint-experience" data-en="List conferences, years, roles and committees. If this is your first MUN, you can leave this blank." data-tr="Konferans, yıl, görev ve komiteleri yazın. İlk MUN deneyiminizse boş bırakabilirsiniz.">List conferences, years, roles and committees. If this is your first MUN, you can leave this blank.</p>
+                    <p class="err" data-err-for="f-experience" role="alert"></p>
+                </div>
+            </fieldset>
             <fieldset class="row prefs" id="prefs">
                 <legend data-en="Preferred Committees" data-tr="Komite Tercihleri">Preferred Committees</legend>
-                <p class="hint">Choose up to three. The order indicates your priority.</p>
+                <p class="hint"><span data-en="Choose up to three. The order indicates your priority." data-tr="En fazla üç komite seç. Sıralama, önceliğini belirtir.">Choose up to three. The order indicates your priority.</span></p>
                 <div class="pref-grid">
                     <label for="f-committee-1" data-en="1st choice" data-tr="1. Tercih">1st choice</label>
                     <!-- Options injected from COMMITTEES in apply.js -->
@@ -184,7 +209,7 @@
                 <label for="f-camera" data-en="Camera model" data-tr="Kamera modeli">Camera model</label>
                 <input type="text" id="f-camera" name="camera_model" autocomplete="off"
                        maxlength="120">
-                <p class="hint">What model of camera do you use?</p>
+                <p class="hint"><span data-en="What model of camera do you use?" data-tr="Hangi kamera modelini kullanıyorsun?">What model of camera do you use?</span></p>
                 <p class="err" data-err-for="f-camera" role="alert"></p>
             </div>
 
@@ -198,12 +223,7 @@
 
             <div class="row consent">
                 <input type="checkbox" id="f-consent" name="consent" required>
-                <label for="f-consent">
-                    I have read the
-                    <a href="kvkk" target="_blank" rel="noopener">privacy notice</a>
-                    and consent to my T.C. Identity Number being processed for the purpose
-                    of issuing the participation form.
-                </label>
+                <label for="f-consent"><a href="kvkk.html" target="_blank" rel="noopener" data-en="I have read the privacy notice" data-tr="Gizlilik bildirimini okudum">I have read the privacy notice</a><span data-en=" and consent to my T.C. Identity Number being processed for the purpose of issuing the participation form." data-tr=" ve katılım formunun düzenlenmesi amacıyla T.C. Kimlik Numaramın işlenmesine onay veriyorum."> and consent to my T.C. Identity Number being processed for the purpose of issuing the participation form.</span></label>
                 <p class="err" data-err-for="f-consent" role="alert"></p>
             </div>
 
@@ -225,10 +245,10 @@
                 <label for="f-group-type" data-en="Group type" data-tr="Grup türü">Group type <span class="req" aria-hidden="true">*</span></label>
                 <select id="f-group-type" name="group_type" required>
                     <option value="">—</option>
-                    <option>School</option>
-                    <option>University</option>
-                    <option>Organisation</option>
-                    <option>Other</option>
+                    <option value="School" data-en="School" data-tr="Okul">School</option>
+                    <option value="University" data-en="University" data-tr="Üniversite">University</option>
+                    <option value="Organisation" data-en="Organisation" data-tr="Organizasyon">Organisation</option>
+                    <option value="Other" data-en="Other" data-tr="Diğer">Other</option>
                 </select>
                 <p class="err" data-err-for="f-group-type" role="alert"></p>
             </div>
@@ -244,7 +264,7 @@
                 <label for="f-contact" data-en="Contact name" data-tr="İletişim kişisi">Contact name <span class="req" aria-hidden="true">*</span></label>
                 <input type="text" id="f-contact" name="contact_name"
                        autocomplete="name" required minlength="2" maxlength="120">
-                <p class="hint">The head delegate or advisor we should write to.</p>
+                <p class="hint"><span data-en="The head delegate or advisor we should write to." data-tr="İletişime geçeceğimiz baş delege veya danışman.">The head delegate or advisor we should write to.</span></p>
                 <p class="err" data-err-for="f-contact" role="alert"></p>
             </div>
 
@@ -260,14 +280,14 @@
                 <input type="number" id="f-headcount" name="headcount" inputmode="numeric"
                        min="1" max="500" step="1" required aria-describedby="hint-headcount">
                 <p class="hint" id="hint-headcount">
-                    An estimate is fine. We confirm exact numbers closer to the conference.
+                    <span data-en="An estimate is fine. We confirm exact numbers closer to the conference." data-tr="Tahmini bir sayı verebilirsin. Kesin sayıları konferansa yakın doğrulayacağız.">An estimate is fine. We confirm exact numbers closer to the conference.</span>
                 </p>
                 <p class="err" data-err-for="f-headcount" role="alert"></p>
             </div>
 
             <p class="hint">
-                We use these details only to contact you about this delegation.
-                <a href="kvkk" target="_blank" rel="noopener">Privacy notice</a>.
+                <span data-en="We use these details only to contact you about this delegation." data-tr="Bu bilgileri yalnızca delegasyon hakkında seninle iletişim kurmak için kullanıyoruz.">We use these details only to contact you about this delegation.</span>
+                <a href="kvkk.html" target="_blank" rel="noopener" data-en="Privacy notice" data-tr="Gizlilik bildirimi">Privacy notice</a>.
             </p>
 
             <div class="actions">
@@ -277,6 +297,19 @@
 
         </form>
 
+    </section>
+
+
+    <section id="review" class="form application-review" hidden aria-labelledby="review-title" tabindex="-1">
+        <h2 id="review-title" data-en="Review your application" data-tr="Başvurunu kontrol et">Review your application</h2>
+        <p class="hint" data-en="Check your details before sending. You can still go back and edit." data-tr="Göndermeden önce bilgilerini kontrol et. Geri dönüp düzenleyebilirsin.">Check your details before sending. You can still go back and edit.</p>
+        <p id="review-role"></p>
+        <dl id="review-details"></dl>
+        <div class="actions">
+            <button type="button" class="back" id="review-edit" data-en="Edit details" data-tr="Bilgileri düzenle">Edit details</button>
+            <button type="button" class="submit" id="review-submit" data-en="Submit application" data-tr="Başvuruyu gönder">Submit application</button>
+            <p id="review-status" class="status" role="status" aria-live="polite"></p>
+        </div>
     </section>
 
     <!-- Shown in place of the form once a submission succeeds. Payment does
@@ -294,15 +327,19 @@
             <span data-en="Questions? Write to" data-tr="Sorularınız için:">Questions? Write to</span> <a href="mailto:apply@ykmun.org">apply@ykmun.org</a>.
         </p>
 
-        <a class="done-home" href="/home" data-en="Back to home" data-tr="Ana sayfaya dön">Back to home</a>
+        <a class="done-home" href="home.html" data-en="Back to home" data-tr="Ana sayfaya dön">Back to home</a>
 
     </section>
 
 </main>
 
+<footer class="site-footer"><a href="home.html" class="footer-brand">YKMUN ’27</a><span>Muğla, Türkiye.</span><div><a href="mailto:apply@ykmun.org" data-en="Contact" data-tr="İletişim">Contact</a><a href="kvkk.html" data-en="Privacy" data-tr="Gizlilik">Privacy</a><a href="admin.html" data-en="Staff sign-in" data-tr="Ekip girişi">Staff sign-in</a></div></footer>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="apply.js"></script>
 <script src="nav.js"></script>
+<script src="experience.js"></script>
+<script src="motion.js"></script>
+
 </body>
 </html>

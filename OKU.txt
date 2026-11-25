@@ -1,0 +1,64 @@
+YKMUN ’27 — Yenilenmiş dijital davetiye
+
+Başlangıç: index.html (home.html aynı davetiyeyi açar).
+Yerel çalıştırma: Bu klasörü herhangi bir statik HTTP sunucusunda açın.
+Dağıtım paketi: node build.cjs komutu dist/ klasörünü oluşturur.
+
+KORUNANLAR
+Özgün ay/pusula logosu, yıldız dokusu ve asılı sayaç görseli.
+19 ekip üyesi, ekip fotoğrafları, görevler ve İngilizce açıklamalar.
+Delege, admin, basın ve delegasyon başvuru yollarının tüm mevcut alanları.
+Komite tercihleri, kamera modeli, rıza alanı, KVKK metni ve Supabase bağlantısı.
+Veritabanı migration dosyaları, yetkilendirme ve mevcut başvuru gönderme akışı.
+Eski açılış sayfası expect-us.html adıyla saklanmıştır.
+
+YENİLİKLER
+Tarih, yer ve başvuru eylemini bir arada sunan YKMUN ’27 açılışı.
+TR/EN içerik, ekip açıklamalarının Türkçe karşılıkları.
+İsim, görev ve bölüm araması; bölüm filtreleri ve boş sonuç durumu.
+Rol kartları ve başvuru ilerleme göstergesi.
+Sade yönetim arayüzü, klavye odakları, mobil menü ve hareket azaltma desteği.
+Geri sayım ziyaretçinin konumu yerine Europe/Istanbul takvimine göre hesaplanır.
+
+DOĞRULAMA
+Mevcut tüm form kontrollerinin ad/id/tür/zorunluluk/sınırları karşılaştırıldı.
+19 ekip üyesi, logo, sayaç, fotoğraflar, fontlar, Supabase ayarları ve db dosyaları korundu.
+Yerel bağlantılar ve JavaScript sözdizimi kontrol edildi.
+Masaüstü, 390px ve 320px mobil görünüm; TR/EN, ekip arama/filtreleri,
+dört rolün alan görünürlüğü, boş form doğrulaması ve görevli girişi test edildi.
+Canlı veritabanına test kaydı gönderilmedi. Yetkili yönetim oturumu açılmadığı
+için gerçek başvuru verileri üzerinde listeleme/düzenleme testi yapılmadı.
+
+Downloads içindeki özgün proje değiştirilmemiştir.
+
+METİN VE DİL DÜZELTMESİ
+Eklenen tanıtım sloganları ve tekrar eden davet bölümleri kaldırıldı.
+Özgün Expect us. ifadesi ve YKMUN ’27 başlığı korundu.
+İlk açılış İngilizcedir. TR/EN seçimi yalnızca kullanıcı değiştirdiğinde saklanır.
+
+25 KASIM — HAREKET VE BAŞVURU GÜNCELLEMESİ
+Özgün yıldız konumlarını kullanan WebGL derinliği, sönümlenen asılı pano hareketi,
+kısa başlık/ekip geçişleri eklendi. Hareketler kullanıcı etkileşimi sonrasında durur;
+hareket azaltma tercihi desteklenir. WebGL yoksa özgün yıldız görseli görünür.
+Başvuruya okul/üniversite, sınıf/yıl, İngilizce seviyesi ve isteğe bağlı MUN deneyimi
+eklendi. İngilizce seviyesinde “Not sure” seçeneği vardır. Göndermeden önce kontrol
+ve düzenleme ekranı açılır. Yeni bilgiler yönetim kartında da gösterilir.
+Gizlilik metninin iki dilindeki toplanan veri listesi güncellendi.
+
+YAYIN ÖNCESİ GEREKLİ
+db/migrations/0011_applicant_background.sql dosyasını mevcut Supabase projesinde
+çalıştırın. Sorgu sonunda school, grade_level, english_level, mun_experience adlı
+dört text sütununun döndüğünü doğrulayın. Eski kayıtlar ve erişim kuralları korunur.
+Bu adım henüz canlı veritabanına uygulanmadı; yeni formu önce yayınlamayın.
+
+Bu güncellemede: 15 eski kontrol korundu, 4 kontrol eklendi. Yerel simülasyonda
+bireysel/basın ve delegasyon gönderimi, hata sonrası yeniden deneme, düzenleme,
+komite tekrar kontrolü, TR/EN kontrol ekranı ve mobil taşma kontrol edildi.
+Simülasyon gerçek veritabanına kayıt göndermez. Canlı kayıt testi yapılmadı.
+
+REFERANSLAR
+https://www.awwwards.com/sites/21-hrs-on-the-moon
+https://www.awwwards.com/sites/terminal-industries
+https://fbgmun.com/apply/
+https://www.munpoint.com/muns/tedmun-26/guest-apply-3
+https://munuc.org/conference/

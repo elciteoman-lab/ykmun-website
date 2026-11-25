@@ -10,23 +10,26 @@
     <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="team.css">
     <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="design.css">
 </head>
-<body>
+<body class="team-page">
+<a class="skip-link" href="#main-content" data-en="Skip to content" data-tr="İçeriğe geç">Skip to content</a>
 
 <div class="sky" aria-hidden="true"></div>
 
-<a class="emblem" href="/home" aria-label="YKMUN home page">
+<a class="emblem" href="home.html" aria-label="YKMUN home page">
     <img src="icon.png" alt="" width="256" height="256">
 </a>
 
-<main class="page">
+<main id="main-content" class="page team-directory">
 
     <header class="head">
         <h1>Our Team</h1>
         <p class="note">The people behind YKMUN.</p>
     </header>
 
-    <div class="team-actions">
+    <div class="team-discovery"><label class="team-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only" data-en="Search the team" data-tr="Ekipte ara">Search the team</span><input type="search" id="team-search" placeholder="Search a name, role or team" data-en="Search a name, role or team" data-tr="İsim, görev veya ekip ara" autocomplete="off"></label><div class="team-filters" aria-label="Team filters"></div><p class="team-results" role="status" aria-live="polite"></p><button class="reset-search" type="button" hidden data-en="Clear filters" data-tr="Filtreleri temizle">Clear filters</button></div>
+<div class="team-actions">
         <button type="button" class="team-toggle-all" id="team-toggle-all" aria-expanded="false" data-en="Expand all" data-tr="Tümünü aç">Expand all</button>
     </div>
 
@@ -44,7 +47,7 @@
          the <span class="member-photo"> with a <picture> once the files
          arrive, keeping the same 3:4 crop. -->
 
-    <details class="dept" id="admin">
+    <details class="dept" id="admin" open>
         <summary class="dept-summary">
             <h2 class="dept-title" data-en="Admin" data-tr="Admin">Admin</h2>
             <span class="dept-arrow" aria-hidden="true"></span>
@@ -298,6 +301,10 @@
 
 </main>
 
+<footer class="site-footer"><a href="home.html" class="footer-brand">YKMUN ’27</a><span>Muğla, Türkiye.</span><div><a href="mailto:apply@ykmun.org" data-en="Contact" data-tr="İletişim">Contact</a><a href="kvkk.html" data-en="Privacy" data-tr="Gizlilik">Privacy</a><a href="admin.html" data-en="Staff sign-in" data-tr="Ekip girişi">Staff sign-in</a></div></footer>
 <script src="nav.js"></script>
+<script src="experience.js"></script>
+<script src="motion.js"></script>
+
 </body>
 </html>

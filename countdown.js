@@ -3,7 +3,7 @@
 
     // The MUN opens on this date, at 09:00 local time. Change this one line to
     // move the countdown; everything else derives from it.
-    const TARGET = new Date(2027, 0, 15, 9, 0, 0);
+    const TARGET = new Date('2027-01-15T09:00:00+03:00');
     const DAY_MS = 86400000;
 
     const slots = Array.from(document.querySelectorAll('.window'));
@@ -13,7 +13,9 @@
     let lastLang = '';
 
     function midnight(date) {
-        return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+        const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
+        const value = type => Number(parts.find(p => p.type === type).value);
+        return Date.UTC(value('year'), value('month') - 1, value('day'));
     }
 
     function daysLeft(now) {
@@ -26,7 +28,7 @@
         const days = daysLeft(now);
         const isTr = (document.documentElement.lang || '').startsWith('tr');
 
-        if (days <= 0) {
+        if (now >= TARGET) {
             slots.forEach((slot) => {
                 slot.textContent = '0';
             });
@@ -38,7 +40,7 @@
             return;
         }
 
-        const text = String(days);
+        const text = String(Math.max(0, days));
         if (text === lastText && lastLang === isTr) return;
         lastText = text;
         lastLang = isTr;

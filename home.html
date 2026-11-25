@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>YKMUN - Home</title>
-    <meta name="description" content="Apply to YKMUN. Follow the countdown to the conference.">
+    <title>YKMUN ’27 · Muğla</title>
+    <meta name="description" content="YKMUN ’27. Model United Nations, 15–17 January 2027. Yönelt Koleji, Muğla. Delegate, admin, press and delegation applications.">
     <link rel="icon" type="image/png" sizes="256x256" href="icon.png">
     <link rel="apple-touch-icon" href="icon.png">
     <link rel="stylesheet" href="fonts.css">
@@ -12,65 +12,54 @@
     <link rel="stylesheet" href="team.css">
     <link rel="stylesheet" href="nav.css">
     <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="design.css">
 </head>
-<body>
+<body class="home-page">
+<a class="skip-link" href="#main-content" data-en="Skip to content" data-tr="İçeriğe geç">Skip to content</a>
 
 <div class="sky" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 
-<a class="emblem" href="/home" aria-label="YKMUN Home Page">
+<a class="emblem" href="home.html" aria-label="YKMUN Home Page">
     <img src="icon.png" alt="YKMUN Logo" width="256" height="256">
 </a>
 
-<main>
+<main id="main-content">
 
-    <section class="stage">
+    <section class="stage" id="about" aria-labelledby="invitation-title">
+ <div class="hero-copy">
+  <p class="eyebrow" data-en="MODEL UNITED NATIONS · MUĞLA" data-tr="MODEL BİRLEŞMİŞ MİLLETLER · MUĞLA">MODEL UNITED NATIONS · MUĞLA</p>
+  <h1 id="invitation-title">YKMUN <span>’27</span></h1>
+  <p class="hero-line">Expect us.</p>
+  <div class="stage-foot">
+   <p class="stage-meta"><span>15–17 January 2027</span><span>Yönelt Koleji · Muğla</span></p>
+   <div class="hero-actions"><a class="cta" href="apply.html" data-en="Apply" data-tr="Başvur">Apply</a><a class="text-link" href="#team" data-en="Our team" data-tr="Ekibimiz">Our team</a></div>
+  </div>
+ </div>
+ <div class="hero-art">
+  <div class="counter">
+   <img class="counter-plate" src="counter.webp" alt="Countdown to YKMUN" width="1556" height="2783" fetchpriority="high">
+   <button class="secret" id="staff-entry" type="button" tabindex="-1" aria-hidden="true"></button>
+   <div class="windows" aria-hidden="true"><span class="window" data-slot="0"></span><span class="window" data-slot="1"></span><span class="window" data-slot="2"></span></div>
+  </div>
+  <p class="countdown-caption"><span class="caption-rule"></span><span id="countdown-text" role="status" aria-live="polite"></span></p>
+ </div>
+</section>
 
-        <div class="counter">
-            <img class="counter-plate" src="counter.webp" alt="Countdown to YKMUN"
-                 width="1556" height="2783" fetchpriority="high">
-
-            <!-- Staff entrance, sitting exactly on a painted rivet and invisible
-                 until pressed. Deliberately unnamed in the page: no label, no icon,
-                 no hover state. See auth.js for what it opens, and note that the
-                 hiding is not the security — the password is. -->
-            <button class="secret" id="staff-entry" type="button"
-                    tabindex="-1" aria-hidden="true"></button>
-
-            <div class="windows" aria-hidden="true">
-                <span class="window" data-slot="0"></span>
-                <span class="window" data-slot="1"></span>
-                <span class="window" data-slot="2"></span>
-            </div>
-
-            <p class="sr-only" id="countdown-text" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="stage-foot">
-            <!-- When and where, then the way in. The countdown plate answers "how
-                 long until it starts"; this answers "when is it, and where". -->
-            <p class="stage-meta">
-                <span>15–17 January 2027</span>
-                <span>Yönelt Koleji, Muğla</span>
-            </p>
-
-            <a class="cta" href="apply">Apply</a>
-        </div>
-
-    </section>
 
     <section class="page" id="team">
 
         <header class="head">
-            <h1>Our Team</h1>
+            <h2 data-en="Our team" data-tr="Ekibimiz">Our team</h2>
             <p class="note">The people behind YKMUN.</p>
         </header>
 
-        <div class="team-actions">
+        <div class="team-discovery"><label class="team-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only" data-en="Search the team" data-tr="Ekipte ara">Search the team</span><input type="search" id="team-search" placeholder="Search a name, role or team" data-en="Search a name, role or team" data-tr="İsim, görev veya ekip ara" autocomplete="off"></label><div class="team-filters" aria-label="Team filters"></div><p class="team-results" role="status" aria-live="polite"></p><button class="reset-search" type="button" hidden data-en="Clear filters" data-tr="Filtreleri temizle">Clear filters</button></div>
+<div class="team-actions">
             <button type="button" class="team-toggle-all" id="team-toggle-all" aria-expanded="false" data-en="Expand all" data-tr="Tümünü aç">Expand all</button>
         </div>
 
-        <details class="dept" id="admin">
+        <details class="dept" id="admin" open>
             <summary class="dept-summary">
                 <h2 class="dept-title" data-en="Admin" data-tr="Admin">Admin</h2>
                 <span class="dept-arrow" aria-hidden="true"></span>
@@ -326,11 +315,15 @@
 
 </main>
 
+<footer class="site-footer"><a href="home.html" class="footer-brand">YKMUN ’27</a><span>Muğla, Türkiye.</span><div><a href="mailto:apply@ykmun.org" data-en="Contact" data-tr="İletişim">Contact</a><a href="kvkk.html" data-en="Privacy" data-tr="Gizlilik">Privacy</a><a href="admin.html" data-en="Staff sign-in" data-tr="Ekip girişi">Staff sign-in</a></div></footer>
 <script src="supabase-config.js"></script>
 <script src="auth.js"></script>
 <script src="stars-data.js"></script>
-<script src="stars.js"></script>
+<script src="star-depth.js"></script>
 <script src="countdown.js"></script>
 <script src="nav.js"></script>
+<script src="experience.js"></script>
+<script src="motion.js"></script>
+
 </body>
 </html>

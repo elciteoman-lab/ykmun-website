@@ -35,13 +35,13 @@
             noun: ['application', 'applications'],
             placeholder: 'Search name, email, phone, T.C. no...',
             searchKeys: ['full_name', 'email', 'phone', 'tc_number',
-                'application_type', 'camera_model'],
+                'application_type', 'camera_model', 'school', 'grade_level', 'english_level', 'mun_experience', 'motivation'],
             // Everything a card shows, in one list. Used to decide whether the
             // cards on screen are already the right ones and can be left
             // alone — see paint().
             cardFields: ['id', 'full_name', 'status', 'email', 'phone',
                 'committee_1', 'committee_2', 'committee_3', 'payment_state',
-                'application_type', 'camera_model'],
+                'application_type', 'camera_model', 'school', 'grade_level', 'english_level', 'mun_experience', 'motivation'],
             card: buildApplicationCard
         },
         delegations: {
@@ -91,7 +91,7 @@
             // there is no sign-in page to fall back to.
             onDismiss: () => {
                 prompting = false;
-                window.location.href = 'home';
+                window.location.href = 'home.html';
             }
         });
     }
@@ -142,7 +142,7 @@
         } catch (err) {
             console.error('sign out failed', err);
         }
-        window.location.href = 'home';
+        window.location.href = 'home.html';
     });
 
     // ---- data -----------------------------------------------------------
@@ -315,7 +315,20 @@
             selectRow('applications', 'Payment', 'payment_state', row.id, row.payment_state || 'unpaid', PAYMENT_OPTIONS)
         );
 
-        card.append(head, meta, actions);
+        const background = document.createElement('details');
+        background.className = 'applicant-background';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Education & application details';
+        const info = document.createElement('dl');
+        for (const [key, label] of Object.entries({school:'School / university', grade_level:'Grade / year', english_level:'English level', mun_experience:'MUN experience', motivation:'Motivation'})) {
+            const dt = document.createElement('dt');
+            const dd = document.createElement('dd');
+            dt.textContent = label;
+            dd.textContent = row[key] === 'unsure' ? 'Not sure' : (row[key] || '—');
+            info.append(dt, dd);
+        }
+        background.append(summary, info);
+        card.append(head, meta, background, actions);
         return card;
     }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,16 +9,18 @@
     <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="apply.css">
     <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="design.css">
 </head>
-<body>
+<body class="kvkk-page">
+<a class="skip-link" href="#main-content" data-en="Skip to content" data-tr="İçeriğe geç">Skip to content</a>
 
 <div class="sky" aria-hidden="true"></div>
 
-<a class="emblem" href="/home" aria-label="YKMUN ana sayfa">
+<a class="emblem" href="home.html" aria-label="YKMUN ana sayfa">
     <img src="icon.png" alt="" width="256" height="256">
 </a>
 
-<main class="page">
+<main id="main-content" class="page">
 
     <header class="head">
         <h1>Aydınlatma Metni</h1>
@@ -57,6 +59,9 @@
             <ul class="legal-body">
                 <li><strong>Ad soyad</strong>: Başvurunun kim tarafından yapıldığını belirlemek için.</li>
                 <li><strong>E-posta adresi</strong>: Başvuru sonucunu iletmek için.</li>
+                <li><strong>Okul / üniversite, sınıf / yıl ve İngilizce seviyesi</strong>: başvuruyu değerlendirmek ve komite yerleşimini planlamak için.</li>
+                <li><strong>MUN deneyimi</strong>: başvuruyu değerlendirmek için isteğe bağlı konferans, yıl, görev ve komite bilgileri.</li>
+                <li><strong>Kamera modeli</strong>: basın başvurularında isteğe bağlı ekipman bilgisi.</li>
                 <li><strong>Telefon numarası</strong>: Konferans günü ulaşılabilmek için.</li>
                 <li><strong>Tercih edilen komiteler</strong>: Komite dağıtımı için. İdari ya da basın ekibine başvurularda alınmaz.</li>
                 <li><strong>Gerekçe metni</strong>: Komite dağıtımında değerlendirmek üzere.</li>
@@ -214,6 +219,9 @@
             <ul class="legal-body">
                 <li><strong>Full name</strong>: to identify who made the application.</li>
                 <li><strong>Email address</strong>: to tell you the outcome of your application.</li>
+                <li><strong>School / university, grade / year and English level</strong>: to review applications and plan committee allocation.</li>
+                <li><strong>MUN experience</strong>: optional previous conferences, years, roles and committees to help review your application.</li>
+                <li><strong>Camera model</strong>: optional equipment information for press applicants.</li>
                 <li><strong>Phone number</strong>: to reach you on the day of the conference.</li>
                 <li><strong>Preferred committees</strong>: for committee allocation. Not collected when applying to the admin or press team.</li>
                 <li><strong>Camera model</strong>: to know what equipment you will be using. Collected only when applying to the press team.</li>
@@ -322,11 +330,14 @@
     </div>
 
     <div class="actions">
-        <a class="submit" href="apply" style="text-decoration:none">Başvuruya dön / Back to application</a>
+        <a class="submit" href="apply.html" style="text-decoration:none">Başvuruya dön / Back to application</a>
     </div>
 
 </main>
 
+<footer class="site-footer"><a href="home.html" class="footer-brand">YKMUN ’27</a><span>Muğla, Türkiye.</span><div><a href="mailto:apply@ykmun.org" data-en="Contact" data-tr="İletişim">Contact</a><a href="kvkk.html" data-en="Privacy" data-tr="Gizlilik">Privacy</a><a href="admin.html" data-en="Staff sign-in" data-tr="Ekip girişi">Staff sign-in</a></div></footer>
 <script src="nav.js"></script>
+<script src="experience.js"></script>
+
 </body>
 </html>

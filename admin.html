@@ -9,8 +9,10 @@
     <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="admin.css">
     <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="design.css">
 </head>
-<body>
+<body class="admin-page">
+<a class="skip-link" href="#app" data-en="Skip to content" data-tr="İçeriğe geç">Skip to content</a>
 <div class="sky" aria-hidden="true"></div>
 
 <!-- No login form. Staff sign in through the prompt in auth.js, which is
@@ -19,7 +21,7 @@
 
 <!-- App shell (shown after login) -->
 <div class="app" id="app" style="display:none">
-    <header class="app-head">
+    <a class="workspace-back" href="home.html">YKMUN ’27 / Yönetim</a><header class="app-head">
         <div class="brand">
             <img src="icon.png" alt="YKMUN" width="40" height="40">
             <span class="app-title">Applications</span>
@@ -38,8 +40,8 @@
     </nav>
 
     <div class="toolbar">
-        <input type="search" id="search" placeholder="Search name, email, phone, T.C. no...">
-        <select id="status-filter">
+        <input aria-label="Search applications" type="search" id="search" placeholder="Search name, email, phone, T.C. no...">
+        <select id="status-filter" aria-label="Application status">
             <option value="">All statuses</option>
             <option value="pending">Pending</option>
             <option value="accepted">Accepted</option>

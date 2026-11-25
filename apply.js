@@ -101,10 +101,14 @@
 
     // Column name -> input id. Keep stable; these are the columns.
     const PERSON_FIELDS = {
-        email: 'f-email',
         full_name: 'f-name',
+        email: 'f-email',
         phone: 'f-phone',
         tc_number: 'f-tc',
+        school: 'f-school',
+        grade_level: 'f-grade',
+        english_level: 'f-english',
+        mun_experience: 'f-experience',
         motivation: 'f-motivation'
     };
 
@@ -125,7 +129,7 @@
     const MAX_HEADCOUNT = 500;
 
     // Bump when kvkk.html changes what is being consented to.
-    const CONSENT_VERSION = '2026-11-17';
+    const CONSENT_VERSION = '2026-11-25';
 
     const CONSENT_INPUT = 'f-consent';
 
@@ -224,6 +228,8 @@
     // ---- the first screen ------------------------------------------------
 
     function showChoice() {
+        reviewEl.hidden = true;
+        pending = null;
         role = null;
         panelEl.hidden = true;
         chooseEl.hidden = false;
@@ -277,8 +283,8 @@
             }
         }
 
-        personButton.textContent = t(config.button);
-        groupButton.textContent = t(config.button);
+        personButton.textContent = isTr() ? 'Başvuruyu kontrol et' : 'Review application';
+        groupButton.textContent = isTr() ? 'Başvuruyu kontrol et' : 'Review application';
 
         clearErrors(personForm);
         clearErrors(groupForm);
@@ -323,6 +329,8 @@
         headEl.hidden = true;
         chooseEl.hidden = true;
         panelEl.hidden = true;
+        reviewEl.hidden = true;
+        pending = null;
         doneEl.hidden = false;
 
         window.scrollTo(0, 0);
@@ -333,6 +341,7 @@
         for (const p of form.querySelectorAll('.err')) p.textContent = '';
         for (const el of form.querySelectorAll('.is-invalid')) {
             el.classList.remove('is-invalid');
+            el.removeAttribute('aria-invalid');
         }
     }
 
@@ -358,6 +367,7 @@
             if (err) err.textContent = message;
             if (el) {
                 el.classList.add('is-invalid');
+                el.setAttribute('aria-invalid', 'true');
                 markBad(el);
             }
         };
@@ -387,6 +397,7 @@
                 message = isTr() ? 'Lütfen biraz daha uzun yazın.' : 'Please write a little more.';
             }
 
+            if (el.maxLength > 0 && value.length > el.maxLength) message = isTr() ? 'Bu alan çok uzun.' : 'This field is too long.';
             if (message) flag(id, message);
         }
 
@@ -415,7 +426,7 @@
         let repeated = null;
         for (const id of ['f-committee-1', 'f-committee-2', 'f-committee-3']) {
             const el = document.getElementById(id);
-            const value = el ? el.value : '';
+            const value = role?.committees && el ? el.value : '';
             if (!value) continue;
             if (seen.has(value) && !repeated) repeated = id;
             seen.add(value);
@@ -430,12 +441,12 @@
             const el = document.getElementById(repeated);
             if (el) {
                 el.classList.add('is-invalid');
+                el.setAttribute('aria-invalid', 'true');
                 markBad(el);
             }
         }
 
-        // Art. 6 special-category data needs explicit consent; `required` alone
-        // would block silently.
+        // Show an explicit error when the existing consent checkbox is unchecked.
         const consentEl = document.getElementById(CONSENT_INPUT);
         if (consentEl && !consentEl.checked) {
             flag(CONSENT_INPUT, isTr()
@@ -467,6 +478,7 @@
     // say what went wrong.
     async function send(form, table, payload, button, status, doneTitleText) {
         button.disabled = true;
+        reviewEdit.disabled = true;
         setStatus(status, isTr() ? 'Gönderiliyor…' : 'Submitting…');
 
         try {
@@ -505,6 +517,8 @@
                 ? 'Bağlantı hatası. Lütfen tekrar deneyin.'
                 : 'Connection error. Please try again.', status);
             button.disabled = false;
+        } finally {
+            reviewEdit.disabled = false;
         }
     }
 
@@ -537,7 +551,7 @@
         payload.application_type = role ? role.type : 'delegate';
         payload.consent_at = new Date().toISOString();
         payload.consent_version = CONSENT_VERSION;
-        await send(personForm, 'applications', payload, personButton, personStatus,
+        openReview(personForm, 'applications', payload,
             isTr() ? 'Başvuru alındı' : 'Application submitted');
     });
 
@@ -549,7 +563,7 @@
 
         const payload = collect(groupForm, GROUP_FIELDS);
 
-        await send(groupForm, 'delegations', payload, groupButton, groupStatus,
+        openReview(groupForm, 'delegations', payload,
             isTr() ? 'Delegasyon kaydedildi' : 'Delegation submitted');
     });
 
@@ -558,8 +572,8 @@
         if (role) {
             formTitle.textContent = t(role.title);
             formNote.textContent = t(role.note);
-            personButton.textContent = t(role.button);
-            groupButton.textContent = t(role.button);
+            personButton.textContent = isTr() ? 'Başvuruyu kontrol et' : 'Review application';
+            groupButton.textContent = isTr() ? 'Başvuruyu kontrol et' : 'Review application';
             if (motivationHint) {
                 if (isTr()) {
                     motivationHint.textContent = role.committees
@@ -577,6 +591,62 @@
                 : 'Four ways to apply. Pick the one that describes you.';
         }
     });
+
+
+    const reviewEl = document.getElementById('review');
+    const reviewDetails = document.getElementById('review-details');
+    const reviewButton = document.getElementById('review-submit');
+    const reviewEdit = document.getElementById('review-edit');
+    const reviewStatus = document.getElementById('review-status');
+    let pending = null;
+    function renderReview() {
+        if (!pending) return;
+        reviewDetails.replaceChildren();
+        document.getElementById('review-role').textContent = t(role.title);
+        const fields = pending.table === 'delegations' ? GROUP_FIELDS : {
+            ...PERSON_FIELDS, ...(role.committees ? COMMITTEE_FIELDS : {}),
+            ...(role.camera ? { camera_model: 'f-camera' } : {})
+        };
+        for (const [key, id] of Object.entries(fields)) {
+            const input = document.getElementById(id);
+            const label = document.querySelector(`label[for="${id}"]`);
+            const dt = document.createElement('dt');
+            const dd = document.createElement('dd');
+            dt.textContent = (label?.textContent || key).replace('*', '').trim();
+            const value = pending.payload[key];
+            dd.textContent = !value ? '—' : key === 'tc_number' ? '•••••••' + String(value).slice(-4) :
+                input.tagName === 'SELECT' ? input.selectedOptions[0].textContent : String(value);
+            reviewDetails.append(dt, dd);
+        }
+    }
+    function openReview(form, table, payload, title) {
+        pending = { form, table, payload, title };
+        panelEl.hidden = true;
+        reviewEl.hidden = false;
+        reviewButton.disabled = false;
+        setStatus(reviewStatus, '');
+        renderReview();
+        reviewEl.focus();
+        window.scrollTo(0, 0);
+    }
+    reviewEdit.addEventListener('click', () => {
+        if (!pending || reviewButton.disabled) return;
+        reviewEl.hidden = true;
+        panelEl.hidden = false;
+        pending.form.querySelector('input, select').focus();
+        pending = null;
+    });
+    reviewButton.addEventListener('click', async () => {
+        if (!pending || reviewButton.disabled || !client) return;
+        const item = pending;
+        // The review owns the exact payload shown; edit returns to validation.
+        if (item.table === 'applications') item.payload.consent_at = new Date().toISOString();
+        const title = item.table === 'delegations'
+            ? (isTr() ? 'Delegasyon kaydedildi' : 'Delegation submitted')
+            : (isTr() ? 'Başvuru alındı' : 'Application submitted');
+        await send(item.form, item.table, item.payload, reviewButton, reviewStatus, title);
+    });
+    window.addEventListener('ykmun:lang', renderReview);
 
     // ---- first paint ------------------------------------------------------
 
